@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Vigilia Reach — Crusade Campaign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ADMINISTRATUM DATASLATE — token system
+   void/parchment/brass/martyr-red/amber-phosphor
+   ============================================================ */
+:root{
+  --void:#0c0907;
+  --void-2:#161009;
+  --void-3:#1f1710;
+  --parchment:#cdbb8f;
+  --bone:#efe4c6;
+  --brass:#9c7c35;
+  --brass-bright:#d2ab58;
+  --martyr:#8c2020;
+  --martyr-bright:#c03a2b;
+  --phosphor:#e09a2f;
+  --rust:#3a2c1c;
+  --ink-dim:#8a7a56;
+  --serif-display:'Cinzel',serif;
+  --serif-body:'IM Fell English',serif;
+  --mono:'Share Tech Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--void);
+  color:var(--parchment);
+  font-family:var(--serif-body);
+  font-size:17px;
+  line-height:1.6;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(156,124,53,.08), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(140,32,32,.05), transparent 60%);
+  min-height:100vh;
+}
+::selection{background:var(--martyr);color:var(--bone)}
+
+a{color:var(--brass-bright)}
+button{font-family:var(--mono);cursor:pointer}
+:focus-visible{outline:2px solid var(--phosphor);outline-offset:2px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- ornamental rules ---------- */
+.rule{
+  display:flex;align-items:center;gap:14px;
+  color:var(--brass);margin:0 0 6px;
+}
+.rule::before,.rule::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg, transparent, var(--brass) 30%, var(--brass) 70%, transparent);
+  opacity:.55;
+}
+.rule svg{flex:none}
+
+/* ---------- masthead ---------- */
+header.masthead{
+  padding:52px 0 30px;
+  text-align:center;
+  border-bottom:1px solid var(--rust);
+  position:relative;
+}
+.masthead .designation{
+  font-family:var(--mono);
+  font-size:12px;letter-spacing:.35em;
+  color:var(--phosphor);
+  text-transform:uppercase;
+  opacity:.85;
+}
+.masthead h1{
+  font-family:var(--serif-display);
+  font-weight:900;
+  font-size:clamp(34px,6vw,64px);
+  letter-spacing:.06em;
+  color:var(--bone);
+  text-transform:uppercase;
+  margin:14px 0 4px;
+  text-shadow:0 0 34px rgba(210,171,88,.25);
+}
+.masthead .subtitle{
+  font-style:italic;
+  color:var(--ink-dim);
+  font-size:18px;
+}
+.masthead .aquila{margin:0 auto 6px;display:block;opacity:.9}
+
+/* ---------- section scaffolding ---------- */
+section{padding:56px 0 12px}
+.section-label{
+  font-family:var(--mono);
+  font-size:11px;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--phosphor);
+  text-align:center;margin-bottom:6px;
+}
+h2{
+  font-family:var(--serif-display);
+  font-weight:700;font-size:clamp(22px,3.4vw,32px);
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--bone);text-align:center;margin-bottom:26px;
+}
+.epigraph{
+  max-width:620px;margin:-12px auto 30px;text-align:center;
+  font-style:italic;color:var(--ink-dim);font-size:15px;
+}
+
+/* ---------- map panel ---------- */
+.map-frame{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:0;
+  border:1px solid var(--brass);
+  background:var(--void-2);
+  box-shadow:0 0 0 1px rgba(0,0,0,.8), 0 0 60px rgba(156,124,53,.07) inset;
+  position:relative;
+}
+.map-frame::before{ /* corner rivets */
+  content:"";position:absolute;inset:6px;pointer-events:none;
+  border:1px solid rgba(156,124,53,.25);
+}
+.map-stage{
+  position:relative;padding:18px 8px 8px;
+  overflow:hidden;
+}
+.map-stage svg{display:block;width:100%;height:auto}
+/* auspex scanline sweep */
+.map-stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(224,154,47,.028) 0 1px, transparent 1px 3px);
+  mix-blend-mode:screen;
+}
+@media (prefers-reduced-motion:no-preference){
+  .sweep{
+    position:absolute;left:0;right:0;height:70px;top:-80px;
+    background:linear-gradient(180deg, transparent, rgba(224,154,47,.10), transparent);
+    animation:sweep 9s linear infinite;pointer-events:none;
+  }
+  @keyframes sweep{from{top:-80px}to{top:110%}}
+}
+.map-legend{
+  display:flex;flex-wrap:wrap;gap:8px 18px;
+  padding:10px 16px 14px;
+  border-top:1px dashed var(--rust);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  color:var(--ink-dim);grid-column:1 / -1;
+}
+.map-legend .key{display:flex;align-items:center;gap:6px}
+.map-legend .swatch{width:11px;height:11px;border:1px solid var(--rust);display:inline-block}
+
+/* hexes */
+.hex{cursor:pointer;transition:filter .15s}
+.hex:hover polygon,.hex:focus-visible polygon{filter:brightness(1.35)}
+.hex.selected polygon.hex-shape{stroke:var(--phosphor);stroke-width:2.5}
+.hex text{pointer-events:none}
+.hex-name{
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;
+  fill:var(--parchment);text-anchor:middle;letter-spacing:.04em;
+}
+.hex-glyph{text-anchor:middle;font-size:13px}
+
+/* ---------- dataslate side panel ---------- */
+.slate{
+  border-left:1px solid var(--rust);
+  background:linear-gradient(180deg, #120d08, #0d0a06);
+  padding:18px 18px 22px;
+  font-family:var(--mono);
+  display:flex;flex-direction:column;gap:10px;
+  min-height:420px;
+}
+.slate .slate-head{
+  font-size:10px;letter-spacing:.3em;color:var(--phosphor);
+  border-bottom:1px solid var(--rust);padding-bottom:8px;
+  text-transform:uppercase;
+}
+.slate h3{
+  font-family:var(--serif-display);font-weight:700;
+  color:var(--bone);font-size:19px;letter-spacing:.05em;line-height:1.3;
+}
+.slate .slate-type{font-size:11px;color:var(--phosphor);letter-spacing:.15em;text-transform:uppercase}
+.slate .slate-desc{
+  font-family:var(--serif-body);font-size:15px;color:var(--parchment);
+  font-style:italic;line-height:1.55;
+}
+.slate .slate-owner{
+  font-size:12px;color:var(--parchment);
+  border:1px dashed var(--rust);padding:8px 10px;
+}
+.slate .slate-owner b{color:var(--bone)}
+.slate .owner-dot{display:inline-block;width:9px;height:9px;margin-right:6px;border:1px solid #000}
+.slate .assign-label{font-size:10px;letter-spacing:.25em;color:var(--ink-dim);margin-top:4px;text-transform:uppercase}
+.assign-grid{display:flex;flex-wrap:wrap;gap:6px}
+.assign-grid button{
+  background:var(--void-3);border:1px solid var(--rust);
+  color:var(--parchment);font-size:10.5px;padding:5px 8px;
+  letter-spacing:.04em;
+}
+.assign-grid button:hover{border-color:var(--brass);color:var(--bone)}
+.slate .hint{font-size:11px;color:var(--ink-dim);margin-top:auto;line-height:1.5}
+
+/* ---------- roster ---------- */
+.roster{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;margin-top:8px;
+}
+.warrant{
+  border:1px solid var(--rust);
+  background:linear-gradient(180deg, var(--void-3), var(--void-2));
+  padding:18px 18px 14px;position:relative;
+}
+.warrant::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--fc,var(--brass));
+}
+.warrant .seal{
+  position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--fc,var(--brass)), #000 130%);
+  border:1px solid rgba(0,0,0,.6);
+  box-shadow:0 2px 6px rgba(0,0,0,.6), inset 0 0 0 3px rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.75);font-family:var(--serif-display);font-size:13px;font-weight:700;
+}
+.warrant h3{
+  font-family:var(--serif-display);font-size:17px;font-weight:700;
+  letter-spacing:.04em;color:var(--bone);padding-right:44px;line-height:1.35;
+}
+.warrant .faction{font-family:var(--mono);font-size:11px;color:var(--phosphor);letter-spacing:.12em;text-transform:uppercase;margin:2px 0 10px}
+.warrant .player{font-style:italic;color:var(--ink-dim);font-size:14px;margin-bottom:12px}
+.warrant .tallies{
+  display:flex;gap:0;border-top:1px dashed var(--rust);padding-top:10px;
+  font-family:var(--mono);
+}
+.warrant .tallies div{flex:1;text-align:center}
+.warrant .tallies .num{font-size:19px;color:var(--bone)}
+.warrant .tallies .lbl{font-size:9px;letter-spacing:.2em;color:var(--ink-dim);text-transform:uppercase}
+
+/* ---------- edicts / rules ---------- */
+.edicts{max-width:820px;margin:0 auto}
+.edict{
+  border-left:2px solid var(--brass);
+  padding:4px 0 4px 20px;margin-bottom:26px;
+}
+.edict h3{
+  font-family:var(--serif-display);font-size:16px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--brass-bright);
+  margin-bottom:6px;
+}
+.edict p{color:var(--parchment);font-size:16px}
+.edict p+p{margin-top:8px}
+
+/* ---------- battle log ---------- */
+.log{max-width:860px;margin:0 auto;border:1px solid var(--rust);background:var(--void-2)}
+.log-head{
+  display:grid;grid-template-columns:110px 1fr 170px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--phosphor);padding:10px 16px;border-bottom:1px solid var(--rust);
+}
+.log-row{
+  display:grid;grid-template-columns:110px 1fr 170px;
+  padding:12px 16px;border-bottom:1px dashed var(--rust);
+  font-size:15px;align-items:baseline;
+}
+.log-row:last-child{border-bottom:none}
+.log-row .d{font-family:var(--mono);font-size:12px;color:var(--ink-dim)}
+.log-row .v{font-family:var(--mono);font-size:12px;color:var(--brass-bright);text-align:right}
+.log-empty{padding:22px 16px;text-align:center;font-style:italic;color:var(--ink-dim)}
+
+/* ---------- state tools ---------- */
+.tools{
+  display:flex;justify-content:center;gap:12px;margin:26px 0 0;flex-wrap:wrap;
+}
+.tools button{
+  background:var(--void-3);border:1px solid var(--brass);
+  color:var(--brass-bright);letter-spacing:.15em;font-size:11px;
+  text-transform:uppercase;padding:10px 18px;
+}
+.tools button:hover{background:var(--rust);color:var(--bone)}
+.tools .note{width:100%;text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-dim);margin-top:6px}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:70px;padding:34px 0 46px;
+  border-top:1px solid var(--rust);
+  text-align:center;
+}
+footer .litany{font-style:italic;color:var(--ink-dim);font-size:15px}
+footer .stamp{
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em;
+  color:var(--rust);margin-top:14px;text-transform:uppercase;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .map-frame{grid-template-columns:1fr}
+  .slate{border-left:none;border-top:1px solid var(--rust);min-height:0}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <svg class="aquila" width="120" height="46" viewBox="0 0 120 46" fill="none" aria-hidden="true">
+      <!-- stylized imperial aquila -->
+      <g fill="#9c7c35">
+        <path d="M60 8 L64 16 L60 30 L56 16 Z"/>
+        <circle cx="60" cy="9" r="4"/>
+        <path d="M56 14 C42 6 30 6 16 12 C28 12 36 16 44 22 C34 20 26 22 18 28 C30 26 38 28 46 32 C40 33 36 36 32 40 C40 38 48 36 54 30 Z"/>
+        <path d="M64 14 C78 6 90 6 104 12 C92 12 84 16 76 22 C86 20 94 22 102 28 C90 26 82 28 74 32 C80 33 84 36 88 40 C80 38 72 36 66 30 Z"/>
+      </g>
+    </svg>
+    <div class="designation">++ Segmentum Ultima // Subsector Auspex Record 7741-Theta ++</div>
+    <h1>The Vigilia Reach</h1>
+    <p class="subtitle">A Crusade Campaign of the 41st Millennium &mdash; eight warlords, one throneworld, no quarter.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======================= SUBSECTOR MAP ======================= -->
+<section id="map">
+  <div class="section-label">Cartographae Imperialis</div>
+  <h2>Subsector Theatre Map</h2>
+  <p class="epigraph">&ldquo;Every hex of void is a grave awaiting its tenant.&rdquo; &mdash; Tactica Vigilia, verse XII</p>
+
+  <div class="map-frame">
+    <div class="map-stage">
+      <div class="sweep"></div>
+      <svg id="hexmap" viewBox="0 0 860 560" role="img" aria-label="Hex map of the Vigilia Reach subsector"></svg>
+    </div>
+    <aside class="slate" id="slate" aria-live="polite">
+      <div class="slate-head">Dataslate // Hex Readout</div>
+      <h3 id="slate-name">No signal</h3>
+      <div class="slate-type" id="slate-type">Awaiting auspex return</div>
+      <p class="slate-desc" id="slate-desc">Select a hex on the theatre map to interrogate the subsector cogitator.</p>
+      <div class="slate-owner" id="slate-owner" hidden></div>
+      <div id="assign-block" hidden>
+        <div class="assign-label">Transfer Control</div>
+        <div class="assign-grid" id="assign-grid"></div>
+      </div>
+      <p class="hint">Contested void hexes and worlds may change hands after each engagement. Warp storms are impassable. Control is saved on this device; use Export below to record it permanently.</p>
+    </aside>
+    <div class="map-legend" id="legend"></div>
+  </div>
+
+  <div class="tools">
+    <button id="btn-export">Export Campaign State</button>
+    <button id="btn-reset">Reset Map to Default</button>
+    <div class="note" id="tools-note">Export copies a JSON block to your clipboard &mdash; paste it over SAVED_STATE in this file to make it permanent for all viewers.</div>
+  </div>
+</section>
+
+<!-- ======================= ROSTER ======================= -->
+<section id="roster-section">
+  <div class="section-label">Warrants of Trade &amp; War</div>
+  <h2>The Eight Claimants</h2>
+  <p class="epigraph">Each warlord holds a capital world. All else must be taken by force of arms.</p>
+  <div class="roster" id="roster"></div>
+</section>
+
+<!-- ======================= EDICTS ======================= -->
+<section id="edicts">
+  <div class="section-label">Lex Belli</div>
+  <h2>Campaign Edicts</h2>
+  <div class="edicts">
+    <div class="edict">
+      <h3>I. The Claim</h3>
+      <p>Each claimant begins in control of their capital world and no other hex. A hex adjacent to territory you control may be challenged by declaring a Crusade battle against its holder &mdash; or against any rival claimant, if the hex is unclaimed void.</p>
+    </div>
+    <div class="edict">
+      <h3>II. The Spoils</h3>
+      <p>The victor of an engagement takes (or keeps) the contested hex. Worlds grant +1 Requisition Point when first captured. The Shrine World of Vigilia Prime grants +2 RP and is worth 3 hexes toward final victory.</p>
+    </div>
+    <div class="edict">
+      <h3>III. The Muster</h3>
+      <p>All battles use Crusade rules. Order of Battle at 50 Power to start; standard Crusade progression, Battle Scars, and Requisition apply. Agree points level with your opponent before each engagement.</p>
+    </div>
+    <div class="edict">
+      <h3>IV. The Storms</h3>
+      <p>Warp storm hexes cannot be entered, claimed, or crossed. Void hexes are open space: they can be claimed, but produce nothing &mdash; they exist to be fought over, and to carve a path to your rivals.</p>
+    </div>
+    <div class="edict">
+      <h3>V. The Reckoning</h3>
+      <p>The campaign ends when one claimant controls twelve hexes, or at the agreed final muster date &mdash; whichever comes first. The claimant with the most hexes (Vigilia Prime counting thrice) is declared Lord of the Reach.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BATTLE LOG ======================= -->
+<section id="log-section">
+  <div class="section-label">Annals of the Reach</div>
+  <h2>Record of Engagements</h2>
+  <div class="log">
+    <div class="log-head"><span>Date</span><span>Engagement</span><span>Victor</span></div>
+    <div id="log-rows"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="litany">&ldquo;We do not count our dead. We count only the hexes they bought.&rdquo;</p>
+    <div class="stamp">Sanctioned by the Departmento Munitorum &bull; Thought for the day: Hope is the first step on the road to disappointment</div>
+  </div>
+</footer>
+<script>
+/* ==========================================================================
+   CAMPAIGN CONFIG — edit everything here.
+   Faction ids are referenced by hex "owner" fields. Set player names,
+   rename worlds, move capitals, add battle log entries as your crusade runs.
+   ========================================================================== */
+const FACTIONS = [
+  { id:"ba",   name:"The Vigil Returned",     faction:"Blood Angels",        player:"Nick", color:"#b23a30", seal:"V", wins:0, rp:5 },
+  { id:"ork",  name:"Da Reach-Krumpaz",       faction:"Orks",                player:"—",    color:"#6a9432", seal:"K", wins:0, rp:5 },
+  { id:"nec",  name:"The Cursed Legion",      faction:"Necrons",             player:"—",    color:"#3f9d8f", seal:"C", wins:0, rp:5 },
+  { id:"cus",  name:"Shield Host Vigilax",    faction:"Adeptus Custodes",    player:"—",    color:"#d0a848", seal:"S", wins:0, rp:5 },
+  { id:"am",   name:"The Harrow 501st",       faction:"Astra Militarum",     player:"—",    color:"#5f7fa6", seal:"H", wins:0, rp:5 },
+  { id:"tau",  name:"Expansion Cadre Ke'lshan",faction:"T'au Empire",        player:"—",    color:"#cf6a2c", seal:"T", wins:0, rp:5 },
+  { id:"her",  name:"The Unnamed",            faction:"Heretic Astartes",    player:"—",    color:"#8a5fa8", seal:"U", wins:0, rp:5 },
+  { id:"tyr",  name:"Splinter Vorax",         faction:"Tyranids",            player:"— (8th player?)", color:"#a85f9d", seal:"X", wins:0, rp:5 },
+];
+const UNCLAIMED = { id:"none", name:"Unclaimed", color:"#3a3225" };
+
+/* Hex types: capital | world | station | asteroid | relic | void | storm */
+const HEX_DEFS = {
+  "0,1": { type:"capital", name:"Sanguis Extremis", owner:"ba",
+           desc:"Capital world of the Vigil Returned. A cardinal world of red basalt cathedrals, its chapels hung with the black shoulder-plates of the Long Vigil." },
+  "2,0": { type:"capital", name:"Gorkamundus", owner:"ork",
+           desc:"A junk-moon hammered into a fortress. The Waaagh! gathers here, and the scrap-fires never go out." },
+  "5,0": { type:"capital", name:"Tomb World Nephret", owner:"nec",
+           desc:"Beneath its dead crust, the Cursed Legion stirs. The dynasty's destroyers have already chosen which worlds will be silenced first." },
+  "7,1": { type:"capital", name:"Bastion Aurelian", owner:"cus",
+           desc:"A watch-fortress of the Ten Thousand. Its golden garrison guards a secret the Reach has long forgotten." },
+  "7,3": { type:"capital", name:"Harrow", owner:"am",
+           desc:"Hive world and mustering ground of the 501st. Its tithes of soldiery are paid in full, and early." },
+  "5,4": { type:"capital", name:"Ke'lshan Sept Hold", owner:"tau",
+           desc:"A colony dome blooming on a captured moon. The Greater Good arrives with warm words and railguns." },
+  "2,4": { type:"capital", name:"The Iron Sepulchre", owner:"her",
+           desc:"A drifting star-fort claimed by the Unnamed. What they whisper to the warp, the warp whispers back." },
+  "0,3": { type:"capital", name:"Vorax Landfall", owner:"tyr",
+           desc:"A dying agri world, half-digested. The splinter fleet's vanguard grows fat in its fields. (Reserved for an eighth claimant.)" },
+  "3,2": { type:"relic", name:"Vigilia Prime", owner:"none",
+           desc:"Shrine World and throneworld of the Reach. Whoever holds Vigilia Prime holds the subsector's soul — worth three hexes at the Reckoning." },
+  "4,1": { type:"world", name:"Ferrum Minoris", owner:"none",
+           desc:"A minor forge-fane, its manufactoria idle since the last Administratum census. Its machine-spirits await a new master." },
+  "5,2": { type:"world", name:"Morvane", owner:"none",
+           desc:"Death world. Its jungles strip a regiment to bones in a season — but its promethium fields are worth the tithe in blood." },
+  "1,3": { type:"world", name:"Penance", owner:"none",
+           desc:"A penal colony gone silent. The prisoners are still there. So is something else." },
+  "4,3": { type:"station", name:"Watch Station Erebos", owner:"none",
+           desc:"An abandoned Deathwatch watch station. Its vaults are sealed by gene-locks, and its auspex arrays still sweep the void for a foe long thought destroyed." },
+  "2,2": { type:"asteroid", name:"The Golgotha Drift", owner:"none",
+           desc:"A shoal of wrecks and shattered rock. Ambusher's country — void combat here favors the bold and the treacherous." },
+  "6,2": { type:"storm", name:"The Shroud", owner:"none",
+           desc:"A warp storm that has burned for nine centuries. Nothing enters. Nothing that should exist comes out." },
+  "1,0": { type:"storm", name:"Saint Kaleva's Pyre", owner:"none",
+           desc:"They say a martyr's death-scream lit this storm. Navigators who look upon it weep blood. Impassable." },
+};
+
+/* Battle log — add entries as your crusade progresses:
+   { date:"3.412.026.M42", text:"Siege of Ferrum Minoris — Blood Angels vs Orks", victor:"The Vigil Returned" } */
+const BATTLE_LOG = [
+  { date:"0.000.026.M42", text:"The Claimants make planetfall. The Reach holds its breath.", victor:"—" },
+];
+
+/* Paste an exported state here to make map control permanent for all viewers. */
+const SAVED_STATE = null;
+
+/* ==========================================================================
+   ENGINE — you shouldn't need to edit below this line.
+   ========================================================================== */
+const COLS=8, ROWS=5, R=48, SQ3=Math.sqrt(3);
+const svg = document.getElementById("hexmap");
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem("vigilia-state")||"null"); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem("vigilia-state", JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem("vigilia-state"); }catch(e){} }
+};
+
+const TYPE_META = {
+  capital: { glyph:"\u265B", label:"Capital World" },
+  world:   { glyph:"\u25C9", label:"Minor World" },
+  relic:   { glyph:"\u2720", label:"Shrine World" },
+  station: { glyph:"\u2699", label:"Void Station" },
+  asteroid:{ glyph:"\u2058", label:"Asteroid Drift" },
+  void:    { glyph:"",       label:"Open Void" },
+  storm:   { glyph:"\u2607", label:"Warp Storm — Impassable" },
+};
+
+/* Build full hex list (named + generated void) */
+const hexes = [];
+let voidNum = 11;
+for(let q=0;q<COLS;q++){
+  for(let r=0;r<ROWS;r++){
+    const key = q+","+r;
+    const def = HEX_DEFS[key];
+    if(def){ hexes.push({key,q,r,...def}); }
+    else {
+      hexes.push({key,q,r,type:"void",owner:"none",
+        name:"Void KX-"+(voidNum+=7),
+        desc:"Open space. Cold, empty, and worth killing for — control of this hex extends a claimant's reach across the subsector."});
+    }
+  }
+}
+
+/* Apply saved ownership: SAVED_STATE (baked in) then localStorage (this device) */
+function applyState(state){
+  if(!state) return;
+  for(const h of hexes){ if(state[h.key] !== undefined) h.owner = state[h.key]; }
+}
+applyState(SAVED_STATE);
+applyState(store.get());
+
+function factionOf(id){ return FACTIONS.find(f=>f.id===id) || UNCLAIMED; }
+function hexCenter(q,r){
+  const x = R + 4 + q*1.5*R;
+  const y = R + 4 + r*SQ3*R + (q%2 ? SQ3*R/2 : 0);
+  return [x,y];
+}
+function hexPoints(cx,cy){
+  const pts=[];
+  for(let i=0;i<6;i++){
+    const a = Math.PI/180*(60*i);
+    pts.push((cx+R*Math.cos(a)).toFixed(1)+","+(cy+R*Math.sin(a)).toFixed(1));
+  }
+  return pts.join(" ");
+}
+
+/* Size viewBox to content */
+(function(){
+  const [maxX] = hexCenter(COLS-1,0);
+  const [,maxY] = hexCenter(1,ROWS-1);
+  svg.setAttribute("viewBox", "0 0 "+(maxX+R+4)+" "+(maxY+SQ3*R/2+R/2+8));
+})();
+
+let selectedKey = null;
+
+function render(){
+  svg.innerHTML = "";
+  for(const h of hexes){
+    const [cx,cy] = hexCenter(h.q,h.r);
+    const g = document.createElementNS("http://www.w3.org/2000/svg","g");
+    g.setAttribute("class","hex"+(h.key===selectedKey?" selected":""));
+    g.setAttribute("tabindex","0");
+    g.setAttribute("role","button");
+    g.setAttribute("aria-label",h.name+", "+TYPE_META[h.type].label);
+
+    const owner = factionOf(h.owner);
+    const poly = document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    poly.setAttribute("points",hexPoints(cx,cy));
+    poly.setAttribute("class","hex-shape");
+    if(h.type==="storm"){
+      poly.setAttribute("fill","url(#stormfill)");
+      poly.setAttribute("stroke","#5a2a2a");
+    } else if(h.owner!=="none"){
+      poly.setAttribute("fill",owner.color);
+      poly.setAttribute("fill-opacity","0.28");
+      poly.setAttribute("stroke",owner.color);
+    } else {
+      poly.setAttribute("fill", h.type==="void" ? "#0f0c08" : "#1b1610");
+      poly.setAttribute("stroke","#3a2c1c");
+    }
+    poly.setAttribute("stroke-width", h.type==="capital"||h.type==="relic" ? "2.2" : "1.2");
+    g.appendChild(poly);
+
+    if(TYPE_META[h.type].glyph){
+      const t = document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",cx); t.setAttribute("y",cy - (h.type==="void"?0:4));
+      t.setAttribute("class","hex-glyph");
+      t.setAttribute("fill", h.type==="storm" ? "#c03a2b" : (h.owner!=="none" ? owner.color : "#8a7a56"));
+      t.setAttribute("font-size", h.type==="relic" ? "20" : "14");
+      t.textContent = TYPE_META[h.type].glyph;
+      g.appendChild(t);
+    }
+    if(h.type!=="void"){
+      const words = h.name.split(" ");
+      const lines = words.length>2 ? [words.slice(0,Math.ceil(words.length/2)).join(" "), words.slice(Math.ceil(words.length/2)).join(" ")] : [h.name];
+      lines.forEach((ln,i)=>{
+        const nm = document.createElementNS("http://www.w3.org/2000/svg","text");
+        nm.setAttribute("x",cx); nm.setAttribute("y",cy+14+i*11);
+        nm.setAttribute("class","hex-name");
+        nm.textContent = ln;
+        g.appendChild(nm);
+      });
+    } else if(h.owner!=="none"){
+      const nm = document.createElementNS("http://www.w3.org/2000/svg","text");
+      nm.setAttribute("x",cx); nm.setAttribute("y",cy+4);
+      nm.setAttribute("class","hex-name");
+      nm.setAttribute("fill",owner.color);
+      nm.textContent = owner.seal;
+      g.appendChild(nm);
+    }
+
+    g.addEventListener("click",()=>select(h.key));
+    g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(h.key);} });
+    svg.appendChild(g);
+  }
+  /* storm fill pattern */
+  const defs = document.createElementNS("http://www.w3.org/2000/svg","defs");
+  defs.innerHTML = '<pattern id="stormfill" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">'+
+    '<rect width="8" height="8" fill="#170b0b"/><line x1="0" y1="0" x2="0" y2="8" stroke="#3d1414" stroke-width="3"/></pattern>';
+  svg.prepend(defs);
+}
+
+function select(key){
+  selectedKey = key;
+  const h = hexes.find(x=>x.key===key);
+  const meta = TYPE_META[h.type];
+  document.getElementById("slate-name").textContent = h.name;
+  document.getElementById("slate-type").textContent = meta.label + " // grid "+h.q+"-"+h.r;
+  document.getElementById("slate-desc").textContent = h.desc;
+
+  const ownerBox = document.getElementById("slate-owner");
+  const assign = document.getElementById("assign-block");
+  if(h.type==="storm"){
+    ownerBox.hidden=false;
+    ownerBox.innerHTML="<b>NO CLAIM POSSIBLE</b> — the Geller-dead do not answer.";
+    assign.hidden=true;
+  } else {
+    const f = factionOf(h.owner);
+    ownerBox.hidden=false;
+    ownerBox.innerHTML = '<span class="owner-dot" style="background:'+f.color+'"></span>Held by <b>'+ (f.id==="none"?"no claimant":f.name) +'</b>';
+    assign.hidden=false;
+    const grid = document.getElementById("assign-grid");
+    grid.innerHTML="";
+    [...FACTIONS, UNCLAIMED].forEach(fc=>{
+      const b=document.createElement("button");
+      b.textContent = fc.id==="none" ? "Relinquish" : fc.name;
+      b.style.borderLeft = "3px solid "+fc.color;
+      b.addEventListener("click",()=>{
+        h.owner = fc.id;
+        persist(); render(); select(key); renderRoster();
+      });
+      grid.appendChild(b);
+    });
+  }
+  render();
+}
+
+function persist(){
+  const state={};
+  for(const h of hexes){ state[h.key]=h.owner; }
+  store.set(state);
+}
+
+/* ---------- roster ---------- */
+function renderRoster(){
+  const holdings={};
+  for(const h of hexes){ holdings[h.owner]=(holdings[h.owner]||0)+(h.type==="relic"?3:1); }
+  const el=document.getElementById("roster");
+  el.innerHTML="";
+  FACTIONS.forEach(f=>{
+    const d=document.createElement("div");
+    d.className="warrant";
+    d.style.setProperty("--fc",f.color);
+    d.innerHTML =
+      '<div class="seal">'+f.seal+'</div>'+
+      '<h3>'+f.name+'</h3>'+
+      '<div class="faction">'+f.faction+'</div>'+
+      '<div class="player">Warlord: '+f.player+'</div>'+
+      '<div class="tallies">'+
+        '<div><div class="num">'+(holdings[f.id]||0)+'</div><div class="lbl">Hexes</div></div>'+
+        '<div><div class="num">'+f.wins+'</div><div class="lbl">Victories</div></div>'+
+        '<div><div class="num">'+f.rp+'</div><div class="lbl">RP</div></div>'+
+      '</div>';
+    el.appendChild(d);
+  });
+}
+
+/* ---------- legend ---------- */
+(function(){
+  const lg=document.getElementById("legend");
+  const items=[["\u265B","Capital"],["\u2720","Shrine World"],["\u25C9","Minor World"],["\u2699","Void Station"],["\u2058","Asteroid Drift"],["\u2607","Warp Storm"]];
+  lg.innerHTML = items.map(i=>'<span class="key"><span style="color:#8a7a56">'+i[0]+'</span>'+i[1]+'</span>').join("")
+    + FACTIONS.map(f=>'<span class="key"><span class="swatch" style="background:'+f.color+'"></span>'+f.faction+'</span>').join("");
+})();
+
+/* ---------- battle log ---------- */
+(function(){
+  const el=document.getElementById("log-rows");
+  if(!BATTLE_LOG.length){ el.innerHTML='<div class="log-empty">No engagements recorded. The Reach awaits first blood.</div>'; return; }
+  el.innerHTML = BATTLE_LOG.map(e=>
+    '<div class="log-row"><span class="d">'+e.date+'</span><span>'+e.text+'</span><span class="v">'+e.victor+'</span></div>'
+  ).join("");
+})();
+
+/* ---------- tools ---------- */
+document.getElementById("btn-export").addEventListener("click",async()=>{
+  const state={}; for(const h of hexes){ if(h.owner!=="none"||h.type==="capital") state[h.key]=h.owner; }
+  const json = "const SAVED_STATE = "+JSON.stringify(state,null,0)+";";
+  const note = document.getElementById("tools-note");
+  try{ await navigator.clipboard.writeText(json); note.textContent="Copied. Paste over the SAVED_STATE line in index.html and push to GitHub."; }
+  catch(e){ window.prompt("Copy this line and paste it over SAVED_STATE in index.html:", json); }
+});
+document.getElementById("btn-reset").addEventListener("click",()=>{
+  if(!confirm("Reset all hex control to the default (capitals only)?")) return;
+  store.clear(); location.reload();
+});
+
+render();
+renderRoster();
+</script>
+</body>
+</html>
