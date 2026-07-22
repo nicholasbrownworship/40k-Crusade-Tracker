@@ -189,6 +189,15 @@ h2{
   font-family:var(--serif-body);font-size:15px;color:var(--parchment);
   font-style:italic;line-height:1.55;
 }
+.slate .slate-boon{
+  border:1px solid var(--rust);
+  border-left:3px solid var(--phosphor);
+  background:rgba(224,154,47,.05);
+  padding:9px 11px;
+}
+.slate .boon-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--phosphor);margin-bottom:3px}
+.slate .boon-name{font-family:var(--serif-display);font-size:13.5px;font-weight:700;letter-spacing:.05em;color:var(--bone)}
+.slate .boon-text{font-size:11.5px;line-height:1.5;color:var(--parchment);margin-top:3px}
 .slate .slate-owner{
   font-size:12px;color:var(--parchment);
   border:1px dashed var(--rust);padding:8px 10px;
@@ -210,15 +219,32 @@ h2{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
   gap:16px;margin-top:8px;
 }
+.pact-head{
+  grid-column:1 / -1;
+  border-bottom:1px solid var(--brass);
+  padding:22px 2px 8px;margin-top:6px;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;
+}
+.pact-head h3{
+  font-family:var(--serif-display);font-weight:700;font-size:20px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--brass-bright);
+}
+.pact-head .pact-score{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--phosphor);
+}
+.pact-head p{
+  flex-basis:100%;font-style:italic;color:var(--ink-dim);font-size:14.5px;margin-top:2px;
+}
 .warrant{
   border:1px solid var(--rust);
   background:linear-gradient(180deg, var(--void-3), var(--void-2));
-  padding:18px 18px 14px;position:relative;
+  padding:18px 18px 44px;position:relative;
 }
 .warrant::before{
   content:"";position:absolute;top:0;left:0;right:0;height:3px;
   background:var(--fc,var(--brass));
 }
+.warrant .seal svg{fill:rgba(12,9,7,.82)}
 .warrant .seal{
   position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%, var(--fc,var(--brass)), #000 130%);
@@ -240,6 +266,31 @@ h2{
 .warrant .tallies div{flex:1;text-align:center}
 .warrant .tallies .num{font-size:19px;color:var(--bone)}
 .warrant .tallies .lbl{font-size:9px;letter-spacing:.2em;color:var(--ink-dim);text-transform:uppercase}
+
+/* ---------- warrant edit mode ---------- */
+.warrant .edit-btn{
+  position:absolute;bottom:10px;right:12px;
+  background:none;border:1px solid var(--rust);color:var(--ink-dim);
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:4px 8px;
+}
+.warrant .edit-btn:hover{border-color:var(--brass);color:var(--brass-bright)}
+.warrant form{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)}
+.warrant form label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:2px}
+.warrant form input{
+  width:100%;background:var(--void);border:1px solid var(--rust);
+  color:var(--bone);font-family:var(--mono);font-size:13px;padding:6px 8px;
+}
+.warrant form input:focus{border-color:var(--brass);outline:none}
+.warrant form .row2{display:flex;gap:8px}
+.warrant form .row2 > div{flex:1}
+.warrant form .form-actions{display:flex;gap:8px;margin-top:4px}
+.warrant form button{
+  flex:1;background:var(--void-3);border:1px solid var(--brass);
+  color:var(--brass-bright);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;padding:7px 0;
+}
+.warrant form button.cancel{border-color:var(--rust);color:var(--ink-dim)}
+.warrant form button:hover{background:var(--rust);color:var(--bone)}
 
 /* ---------- edicts / rules ---------- */
 .edicts{max-width:820px;margin:0 auto}
@@ -304,6 +355,18 @@ footer .stamp{
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-ba" viewBox="0 0 24 24"><path d="M12 8.2 C12 8.2 8.8 12.8 8.8 15.6 a3.2 3.2 0 0 0 6.4 0 C15.2 12.8 12 8.2 12 8.2 Z M10.8 8.6 C8.2 5.2 5 4.2 1.8 5.2 C4.8 6.4 6.8 8.6 8.2 11.8 L10.8 10.2 Z M13.2 8.6 C15.8 5.2 19 4.2 22.2 5.2 C19.2 6.4 17.2 8.6 15.8 11.8 L13.2 10.2 Z"/></symbol>
+    <symbol id="ic-gk" viewBox="0 0 24 24"><path d="M10.9 1.5 h2.2 v12.5 l-1.1 5.5 -1.1 -5.5 Z M6 8 h12 v2.6 H6 Z M10.3 3.2 h3.4 v1.6 h-3.4 Z"/></symbol>
+    <symbol id="ic-bt" viewBox="0 0 24 24"><path d="M8.8 2 h6.4 l-1.9 8.1 h-2.6 Z M8.8 22 h6.4 l-1.9 -8.1 h-2.6 Z M2 8.8 v6.4 l8.1 -1.9 v-2.6 Z M22 8.8 v6.4 l-8.1 -1.9 v-2.6 Z M10.4 10.4 h3.2 v3.2 h-3.2 Z"/></symbol>
+    <symbol id="ic-we" viewBox="0 0 24 24"><path d="M3.2 6.4 6.4 3.2 12 8.8 17.6 3.2 20.8 6.4 15.2 12 20.8 17.6 17.6 20.8 12 15.2 6.4 20.8 3.2 17.6 8.8 12 Z M4.6 1.6 8 3.4 5.2 6.2 Z M19.4 1.6 16 3.4 18.8 6.2 Z"/></symbol>
+    <symbol id="ic-ork" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.5 3.5 h13 v9 c0 2.2 -1.4 3.4 -3.2 3.6 l-.6 4.4 -1.9 -4.3 h-1.6 l-1.9 4.3 -.6 -4.4 C6.9 15.9 5.5 14.7 5.5 12.5 Z M8 7 h3 v3 H8 Z M13 7 h3 v3 h-3 Z"/></symbol>
+    <symbol id="ic-tyr" viewBox="0 0 24 24"><path d="M3 2.5 C7.5 8.5 7.5 15.5 3 21.5 h4 C11.5 15.5 11.5 8.5 7 2.5 Z M9.8 2.5 C14.3 8.5 14.3 15.5 9.8 21.5 h4 C18.3 15.5 18.3 8.5 13.8 2.5 Z M16.6 2.5 C21.1 8.5 21.1 15.5 16.6 21.5 h4 C25.1 15.5 25.1 8.5 20.6 2.5 Z"/></symbol>
+    <symbol id="ic-ael" viewBox="0 0 24 24"><path d="M12 1.5 C16.8 5.8 16.8 11.8 12 16 C7.2 11.8 7.2 5.8 12 1.5 Z M12 17.6 a2.6 2.6 0 1 1 0 5.2 a2.6 2.6 0 1 1 0 -5.2 Z"/></symbol>
+    <symbol id="ic-tau" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.6 a10.4 10.4 0 1 0 0 20.8 a10.4 10.4 0 1 0 0 -20.8 Z M12 4.8 a7.2 7.2 0 1 1 0 14.4 a7.2 7.2 0 1 1 0 -14.4 Z M12 8.6 a3.4 3.4 0 1 1 0 6.8 a3.4 3.4 0 1 1 0 -6.8 Z"/></symbol>
+  </defs>
+</svg>
 
 <header class="masthead">
   <div class="wrap">
@@ -318,7 +381,7 @@ footer .stamp{
     </svg>
     <div class="designation">++ Segmentum Ultima // Subsector Auspex Record 7741-Theta ++</div>
     <h1>The Vigilia Reach</h1>
-    <p class="subtitle">A Crusade Campaign of the 41st Millennium &mdash; eight warlords, one throneworld, no quarter.</p>
+    <p class="subtitle">A Crusade Campaign of the 41st Millennium &mdash; eight warlords, three pacts, one throneworld &mdash; no quarter.</p>
   </div>
 </header>
 
@@ -340,6 +403,11 @@ footer .stamp{
       <h3 id="slate-name">No signal</h3>
       <div class="slate-type" id="slate-type">Awaiting auspex return</div>
       <p class="slate-desc" id="slate-desc">Select a hex on the theatre map to interrogate the subsector cogitator.</p>
+      <div class="slate-boon" id="slate-boon" hidden>
+        <div class="boon-label">Hex Boon</div>
+        <div class="boon-name" id="boon-name"></div>
+        <div class="boon-text" id="boon-text"></div>
+      </div>
       <div class="slate-owner" id="slate-owner" hidden></div>
       <div id="assign-block" hidden>
         <div class="assign-label">Transfer Control</div>
@@ -352,8 +420,8 @@ footer .stamp{
 
   <div class="tools">
     <button id="btn-export">Export Campaign State</button>
-    <button id="btn-reset">Reset Map to Default</button>
-    <div class="note" id="tools-note">Export copies a JSON block to your clipboard &mdash; paste it over SAVED_STATE in this file to make it permanent for all viewers.</div>
+    <button id="btn-reset">Reset Campaign to Default</button>
+    <div class="note" id="tools-note">Export copies your map control and army records to the clipboard as one JSON line &mdash; paste it over SAVED_STATE in this file and push, to make it permanent for all viewers.</div>
   </div>
 </section>
 
@@ -361,7 +429,7 @@ footer .stamp{
 <section id="roster-section">
   <div class="section-label">Warrants of Trade &amp; War</div>
   <h2>The Eight Claimants</h2>
-  <p class="epigraph">Each warlord holds a capital world. All else must be taken by force of arms.</p>
+  <p class="epigraph">Eight warlords, three pacts. Each pact begins clustered on its own marches, a long march of void from its rivals; all else must be taken by force of arms.</p>
   <div class="roster" id="roster"></div>
 </section>
 
@@ -372,23 +440,27 @@ footer .stamp{
   <div class="edicts">
     <div class="edict">
       <h3>I. The Claim</h3>
-      <p>Each claimant begins in control of their capital world and no other hex. A hex adjacent to territory you control may be challenged by declaring a Crusade battle against its holder &mdash; or against any rival claimant, if the hex is unclaimed void.</p>
+      <p>Each claimant begins in control of their capital world and no other hex. A hex adjacent to territory held by you <em>or your pact</em> may be challenged by declaring a Crusade battle against its holder &mdash; or against any rival claimant, if the hex is unclaimed void. Captured hexes belong to the claimant who won them, not the pact.</p>
     </div>
     <div class="edict">
-      <h3>II. The Spoils</h3>
-      <p>The victor of an engagement takes (or keeps) the contested hex. Worlds grant +1 Requisition Point when first captured. The Shrine World of Vigilia Prime grants +2 RP and is worth 3 hexes toward final victory.</p>
+      <h3>II. The Pacts</h3>
+      <p>The claimants are bound into pacts: the Imperial Compact, the Endless Tide, and the Veiled Concord. Pact-mates share expansion routes, may fight side by side in multiplayer engagements, and may not claim one another's hexes while the pact holds. Whether a pact <em>can</em> be broken, and what it costs, is left to the table's conscience.</p>
     </div>
     <div class="edict">
-      <h3>III. The Muster</h3>
+      <h3>III. The Spoils</h3>
+      <p>The victor of an engagement takes (or keeps) the contested hex. Worlds grant +1 Requisition Point when first captured. The Shrine World of Vigilia Prime grants +2 RP and is worth 3 hexes toward final victory. Named locations &mdash; worlds, stations, drifts, and the Shrine World &mdash; carry <em>Boons</em>: in-game effects active while you hold them. Select a location on the theatre map to read its boon on the dataslate. Open void carries no boon; it is ground, and ground is enough.</p>
+    </div>
+    <div class="edict">
+      <h3>IV. The Muster</h3>
       <p>All battles use Crusade rules. Order of Battle at 50 Power to start; standard Crusade progression, Battle Scars, and Requisition apply. Agree points level with your opponent before each engagement.</p>
     </div>
     <div class="edict">
-      <h3>IV. The Storms</h3>
+      <h3>V. The Storms</h3>
       <p>Warp storm hexes cannot be entered, claimed, or crossed. Void hexes are open space: they can be claimed, but produce nothing &mdash; they exist to be fought over, and to carve a path to your rivals.</p>
     </div>
     <div class="edict">
-      <h3>V. The Reckoning</h3>
-      <p>The campaign ends when one claimant controls twelve hexes, or at the agreed final muster date &mdash; whichever comes first. The claimant with the most hexes (Vigilia Prime counting thrice) is declared Lord of the Reach.</p>
+      <h3>VI. The Reckoning</h3>
+      <p>The campaign ends at the agreed final muster date, or the moment any pact's holdings average eight hexes per claimant. Victory is judged per claimant: each pact's score is its total hexes (Vigilia Prime counting thrice) divided by its number of claimants, so a pact of one can win as surely as a pact of three. The victorious pact's greatest holder is crowned Lord of the Reach.</p>
     </div>
   </div>
 </section>
@@ -417,52 +489,93 @@ footer .stamp{
    Faction ids are referenced by hex "owner" fields. Set player names,
    rename worlds, move capitals, add battle log entries as your crusade runs.
    ========================================================================== */
+const TEAMS = [
+  { id:"imp", name:"The Imperial Compact",
+    tagline:"Sanguinius' sons, the Emperor's daemon-hunters, and a crusade that will not end until the Reach kneels." },
+  { id:"tide", name:"The Endless Tide",
+    tagline:"Khorne's butchers, da boyz, and the Hunger between the stars. Not allies \u2014 merely aimed in the same direction, and the Reach is downhill." },
+  { id:"veil", name:"The Veiled Concord",
+    tagline:"A Farseer's design wearing the mask of diplomacy. The T'au are quite sure they proposed it." },
+];
+
 const FACTIONS = [
-  { id:"ba",   name:"The Vigil Returned",     faction:"Blood Angels",        player:"Nick", color:"#b23a30", seal:"V", wins:0, rp:5 },
-  { id:"ork",  name:"Da Reach-Krumpaz",       faction:"Orks",                player:"—",    color:"#6a9432", seal:"K", wins:0, rp:5 },
-  { id:"nec",  name:"The Cursed Legion",      faction:"Necrons",             player:"—",    color:"#3f9d8f", seal:"C", wins:0, rp:5 },
-  { id:"cus",  name:"Shield Host Vigilax",    faction:"Adeptus Custodes",    player:"—",    color:"#d0a848", seal:"S", wins:0, rp:5 },
-  { id:"am",   name:"The Harrow 501st",       faction:"Astra Militarum",     player:"—",    color:"#5f7fa6", seal:"H", wins:0, rp:5 },
-  { id:"tau",  name:"Expansion Cadre Ke'lshan",faction:"T'au Empire",        player:"—",    color:"#cf6a2c", seal:"T", wins:0, rp:5 },
-  { id:"her",  name:"The Unnamed",            faction:"Heretic Astartes",    player:"—",    color:"#8a5fa8", seal:"U", wins:0, rp:5 },
-  { id:"tyr",  name:"Splinter Vorax",         faction:"Tyranids",            player:"— (8th player?)", color:"#a85f9d", seal:"X", wins:0, rp:5 },
+  { id:"ba",  team:"imp",  name:"Blood Angels",    faction:"Blood Angels",    player:"Nick", color:"#b23a30", wins:0, rp:5 },
+  { id:"gk",  team:"imp",  name:"Grey Knights",    faction:"Grey Knights",    player:"\u2014", color:"#7f93a8", wins:0, rp:5 },
+  { id:"bt",  team:"imp",  name:"Black Templars",  faction:"Black Templars",  player:"\u2014", color:"#d8d3c8", wins:0, rp:5 },
+  { id:"we",  team:"tide", name:"World Eaters",    faction:"World Eaters",    player:"\u2014", color:"#9c4a14", wins:0, rp:5 },
+  { id:"ork", team:"tide", name:"Orks",            faction:"Orks",            player:"\u2014", color:"#6a9432", wins:0, rp:5 },
+  { id:"tyr", team:"tide", name:"Tyranids",        faction:"Tyranids",        player:"\u2014", color:"#7a4fa0", wins:0, rp:5 },
+  { id:"ael", team:"veil", name:"Aeldari",         faction:"Aeldari",         player:"\u2014", color:"#5b8fd0", wins:0, rp:5 },
+  { id:"tau", team:"veil", name:"T'au Empire",     faction:"T'au Empire",     player:"\u2014", color:"#cf6a2c", wins:0, rp:5 },
 ];
 const UNCLAIMED = { id:"none", name:"Unclaimed", color:"#3a3225" };
 
 /* Hex types: capital | world | station | asteroid | relic | void | storm */
 const HEX_DEFS = {
-  "0,1": { type:"capital", name:"Sanguis Extremis", owner:"ba",
-           desc:"Capital world of the Vigil Returned. A cardinal world of red basalt cathedrals, its chapels hung with the black shoulder-plates of the Long Vigil." },
-  "2,0": { type:"capital", name:"Gorkamundus", owner:"ork",
-           desc:"A junk-moon hammered into a fortress. The Waaagh! gathers here, and the scrap-fires never go out." },
-  "5,0": { type:"capital", name:"Tomb World Nephret", owner:"nec",
-           desc:"Beneath its dead crust, the Cursed Legion stirs. The dynasty's destroyers have already chosen which worlds will be silenced first." },
-  "7,1": { type:"capital", name:"Bastion Aurelian", owner:"cus",
-           desc:"A watch-fortress of the Ten Thousand. Its golden garrison guards a secret the Reach has long forgotten." },
-  "7,3": { type:"capital", name:"Harrow", owner:"am",
-           desc:"Hive world and mustering ground of the 501st. Its tithes of soldiery are paid in full, and early." },
-  "5,4": { type:"capital", name:"Ke'lshan Sept Hold", owner:"tau",
-           desc:"A colony dome blooming on a captured moon. The Greater Good arrives with warm words and railguns." },
-  "2,4": { type:"capital", name:"The Iron Sepulchre", owner:"her",
-           desc:"A drifting star-fort claimed by the Unnamed. What they whisper to the warp, the warp whispers back." },
-  "0,3": { type:"capital", name:"Vorax Landfall", owner:"tyr",
-           desc:"A dying agri world, half-digested. The splinter fleet's vanguard grows fat in its fields. (Reserved for an eighth claimant.)" },
-  "3,2": { type:"relic", name:"Vigilia Prime", owner:"none",
-           desc:"Shrine World and throneworld of the Reach. Whoever holds Vigilia Prime holds the subsector's soul — worth three hexes at the Reckoning." },
-  "4,1": { type:"world", name:"Ferrum Minoris", owner:"none",
-           desc:"A minor forge-fane, its manufactoria idle since the last Administratum census. Its machine-spirits await a new master." },
-  "5,2": { type:"world", name:"Morvane", owner:"none",
-           desc:"Death world. Its jungles strip a regiment to bones in a season — but its promethium fields are worth the tithe in blood." },
-  "1,3": { type:"world", name:"Penance", owner:"none",
-           desc:"A penal colony gone silent. The prisoners are still there. So is something else." },
-  "4,3": { type:"station", name:"Watch Station Erebos", owner:"none",
-           desc:"An abandoned Deathwatch watch station. Its vaults are sealed by gene-locks, and its auspex arrays still sweep the void for a foe long thought destroyed." },
-  "2,2": { type:"asteroid", name:"The Golgotha Drift", owner:"none",
-           desc:"A shoal of wrecks and shattered rock. Ambusher's country — void combat here favors the bold and the treacherous." },
-  "6,2": { type:"storm", name:"The Shroud", owner:"none",
-           desc:"A warp storm that has burned for nine centuries. Nothing enters. Nothing that should exist comes out." },
+  /* --- The Imperial Compact: western marches --- */
+  "0,2": { type:"capital", name:"Sanguis Extremis", owner:"ba",
+           desc:"Capital world of the Blood Angels' vigil. A cardinal world of red basalt cathedrals, its chapels hung with the black shoulder-plates of the Long Vigil." },
+  "0,3": { type:"capital", name:"The Argent Citadel", owner:"gk",
+           desc:"A sealed fortress of the Grey Knights. No record says when it was built, and no census admits it exists \u2014 but the Shroud burns in the east, and the Brotherhood knows why." },
+  "1,2": { type:"capital", name:"Anchorage Sigismund", owner:"bt",
+           desc:"Fleet anchorage of the Black Templars' Vigilia Crusade. The great oath is sworn: the Reach kneels before the Throne, or it burns." },
+  /* --- The Endless Tide: the northeastern wreck-fields --- */
+  "9,0": { type:"capital", name:"Butcher's Landing", owner:"we",
+           desc:"A cracked moon where the World Eaters make their tally. They keep no fortifications \u2014 walls only slow the killing." },
+  "10,0": { type:"capital", name:"Gorkamundus", owner:"ork",
+           desc:"A junk-moon hammered into a fortress between da red gitz and da bugs. Da boyz trust neither \u2014 but dey've never once been bored." },
+  "11,0": { type:"capital", name:"Vorax Landfall", owner:"tyr",
+           desc:"A dying agri world, half-digested. The splinter fleet swims at the Tide's edge, tolerated because it eats in the same direction." },
+  /* --- The Veiled Concord: the southeastern verge --- */
+  "10,6": { type:"capital", name:"Cyth-Anara", owner:"ael",
+           desc:"A maiden world awakened, its webway spar unsealed. The Farseers saw this campaign a century ago \u2014 and chose their allies before the T'au knew there was a choice." },
+  "11,5": { type:"capital", name:"Ke'lshan Sept Hold", owner:"tau",
+           desc:"A colony dome blooming beside an elder power. The Water Caste calls the Concord a triumph of diplomacy. The Farseers do not correct them." },
+  /* --- Contested ground --- */
+  "5,3": { type:"relic", name:"Vigilia Prime", owner:"none",
+           desc:"Shrine World and throneworld of the Reach. Whoever holds Vigilia Prime holds the subsector's soul \u2014 worth three hexes at the Reckoning.",
+           boon:{ name:"The Saint's Regard", text:"While held: after each battle, the holder may reroll one Out of Action test." } },
+  "3,1": { type:"world", name:"Ferrum Minoris", owner:"none",
+           desc:"A minor forge-fane, its manufactoria idle since the last Administratum census. Its machine-spirits await a new master.",
+           boon:{ name:"Munitions Tithe", text:"While held: once per campaign turn, one Requisition costs 1 RP less (minimum 1)." } },
+  "2,2": { type:"world", name:"Kaleva's Rest", owner:"none",
+           desc:"A shrine moon holding the martyr's relics, in eternal sight of her burning pyre. Pilgrim bones pave its processional roads.",
+           boon:{ name:"Martyr's Relics", text:"While held: once per battle, the holder's Warlord may reroll one dice." } },
+  "7,1": { type:"world", name:"Solace", owner:"none",
+           desc:"An agri world of grey wheat and greyer skies. Its tithe-barns could feed a crusade \u2014 or a Waaagh!, or a hive fleet.",
+           boon:{ name:"Full Granaries", text:"While held: after each battle, one of the holder's units gains +1 XP, win or lose." } },
+  "8,2": { type:"station", name:"Vox Relay Theta-9", owner:"none",
+           desc:"A listening spire older than the subsector charter. Every secret in the Reach has passed through it at least once.",
+           boon:{ name:"Vox Intercepts", text:"While held: after both sides deploy, the holder may redeploy one unit." } },
+  "4,2": { type:"asteroid", name:"The Golgotha Drift", owner:"none",
+           desc:"A shoal of wrecks and shattered rock. Ambusher's country \u2014 void combat here favors the bold and the treacherous.",
+           boon:{ name:"Ambush Shoals", text:"While held: in battles for adjacent hexes, one of the holder's INFANTRY units may start in Strategic Reserves at no cost." } },
+  "6,4": { type:"station", name:"Watch Station Erebos", owner:"none",
+           desc:"An abandoned Deathwatch watch station. Its vaults are sealed by gene-locks, and its auspex arrays still sweep the void for a foe long thought destroyed.",
+           boon:{ name:"Auspex Web", text:"While held: when the holder declares or receives a challenge, they may choose the mission instead of rolling." } },
+  "8,4": { type:"world", name:"Morvane", owner:"none",
+           desc:"Death world. Its jungles strip a regiment to bones in a season \u2014 but its promethium fields are worth the tithe in blood.",
+           boon:{ name:"Promethium Tithe", text:"While held: gain +1 RP at the start of each campaign turn." } },
+  "5,5": { type:"world", name:"Dreghive Malda", owner:"none",
+           desc:"A hive world sunk to its knees. Its billions no longer ask who rules them \u2014 only who feeds them.",
+           boon:{ name:"Press-Gang Levies", text:"While held: once per campaign turn, a Requisition that adds units to your Order of Battle costs 1 RP less." } },
+  "2,4": { type:"world", name:"Penance", owner:"none",
+           desc:"A penal colony gone silent. The prisoners are still there. So is something else.",
+           boon:{ name:"The Warden's Keys", text:"While held: once per campaign turn, remove one Battle Scar from a unit for 1 RP." } },
+  "9,5": { type:"asteroid", name:"The Penitent Wreck", owner:"none",
+           desc:"A space hulk becalmed in the verge, its hymnals still broadcasting on a dead channel. Salvage crews go in. Fewer come out.",
+           boon:{ name:"Hulk Salvage", text:"When first captured: gain +1 RP and one unit gains +2 XP." } },
+  /* --- Warp storms: impassable --- */
   "1,0": { type:"storm", name:"Saint Kaleva's Pyre", owner:"none",
-           desc:"They say a martyr's death-scream lit this storm. Navigators who look upon it weep blood. Impassable." },
+           desc:"They say the martyr's death-scream lit this storm above her own resting moon. Navigators who look upon it weep blood. Impassable." },
+  "6,0": { type:"storm", name:"The Howling Gyre", owner:"none",
+           desc:"A cyclone of un-light dividing the northern marches. Fleets that ride its edge arrive early, elsewhere, or inside out. Impassable." },
+  "10,2": { type:"storm", name:"The Shroud", owner:"none",
+           desc:"A warp storm that has burned for nine centuries, walling the wreck-fields off from the verge. Nothing enters. Nothing that should exist comes out." },
+  "10,3": { type:"storm", name:"The Shroud's Hem", owner:"none",
+           desc:"The Shroud's trailing skirts. Calmer, the charts claim. The charts are wrong often enough to keep the Ecclesiarchy in candles." },
+  "4,6": { type:"storm", name:"The Sorrowing Deep", owner:"none",
+           desc:"A slow southern storm that swallows distress calls and returns them years later, word-perfect, in the voices of the dead. Impassable." },
 };
 
 /* Battle log — add entries as your crusade progresses:
@@ -477,7 +590,8 @@ const SAVED_STATE = null;
 /* ==========================================================================
    ENGINE — you shouldn't need to edit below this line.
    ========================================================================== */
-const COLS=8, ROWS=5, R=48, SQ3=Math.sqrt(3);
+const STATE_VERSION=2;
+const COLS=12, ROWS=7, R=48, SQ3=Math.sqrt(3);
 const svg = document.getElementById("hexmap");
 const store = {
   get(){ try{ return JSON.parse(localStorage.getItem("vigilia-state")||"null"); }catch(e){ return null; } },
@@ -513,12 +627,23 @@ for(let q=0;q<COLS;q++){
 
 /* Apply saved ownership: SAVED_STATE (baked in) then localStorage (this device) */
 function applyState(state){
-  if(!state) return;
-  for(const h of hexes){ if(state[h.key] !== undefined) h.owner = state[h.key]; }
+  if(!state || state.v!==STATE_VERSION) return;     // stale saves from older builds are ignored
+  for(const h of hexes){ if(state.hexes && state.hexes[h.key] !== undefined) h.owner = state.hexes[h.key]; }
+  if(state.factions){
+    for(const f of FACTIONS){
+      const o = state.factions[f.id];
+      if(o) Object.assign(f, o);
+    }
+  }
 }
+const PRISTINE = {
+  hexes: Object.fromEntries(hexes.map(h=>[h.key,h.owner])),
+  factions: Object.fromEntries(FACTIONS.map(f=>[f.id,{name:f.name,faction:f.faction,player:f.player,wins:f.wins,rp:f.rp}]))
+};
 applyState(SAVED_STATE);
 applyState(store.get());
 
+function boonOf(h){ return h.boon || null; }
 function factionOf(id){ return FACTIONS.find(f=>f.id===id) || UNCLAIMED; }
 function hexCenter(q,r){
   const x = R + 4 + q*1.5*R;
@@ -551,7 +676,8 @@ function render(){
     g.setAttribute("class","hex"+(h.key===selectedKey?" selected":""));
     g.setAttribute("tabindex","0");
     g.setAttribute("role","button");
-    g.setAttribute("aria-label",h.name+", "+TYPE_META[h.type].label);
+    const displayName = (h.type==="capital" && h.owner!=="none") ? factionOf(h.owner).name : h.name;
+    g.setAttribute("aria-label",displayName+", "+TYPE_META[h.type].label);
 
     const owner = factionOf(h.owner);
     const poly = document.createElementNS("http://www.w3.org/2000/svg","polygon");
@@ -573,7 +699,7 @@ function render(){
 
     if(TYPE_META[h.type].glyph){
       const t = document.createElementNS("http://www.w3.org/2000/svg","text");
-      t.setAttribute("x",cx); t.setAttribute("y",cy - (h.type==="void"?0:4));
+      t.setAttribute("x",cx); t.setAttribute("y",cy - (h.type==="void"?0:2));
       t.setAttribute("class","hex-glyph");
       t.setAttribute("fill", h.type==="storm" ? "#c03a2b" : (h.owner!=="none" ? owner.color : "#8a7a56"));
       t.setAttribute("font-size", h.type==="relic" ? "20" : "14");
@@ -581,8 +707,10 @@ function render(){
       g.appendChild(t);
     }
     if(h.type!=="void"){
-      const words = h.name.split(" ");
-      const lines = words.length>2 ? [words.slice(0,Math.ceil(words.length/2)).join(" "), words.slice(Math.ceil(words.length/2)).join(" ")] : [h.name];
+      const words = displayName.split(" ");
+      const lines = (words.length>2 || (words.length===2 && displayName.length>12))
+        ? [words.slice(0,Math.ceil(words.length/2)).join(" "), words.slice(Math.ceil(words.length/2)).join(" ")]
+        : [displayName];
       lines.forEach((ln,i)=>{
         const nm = document.createElementNS("http://www.w3.org/2000/svg","text");
         nm.setAttribute("x",cx); nm.setAttribute("y",cy+14+i*11);
@@ -590,13 +718,20 @@ function render(){
         nm.textContent = ln;
         g.appendChild(nm);
       });
-    } else if(h.owner!=="none"){
-      const nm = document.createElementNS("http://www.w3.org/2000/svg","text");
-      nm.setAttribute("x",cx); nm.setAttribute("y",cy+4);
-      nm.setAttribute("class","hex-name");
-      nm.setAttribute("fill",owner.color);
-      nm.textContent = owner.seal;
-      g.appendChild(nm);
+    }
+    if(h.owner!=="none" && h.type!=="storm"){
+      const by = h.type==="void" ? cy : cy - R*0.48;
+      const badge = document.createElementNS("http://www.w3.org/2000/svg","g");
+      const c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      c.setAttribute("cx",cx); c.setAttribute("cy",by); c.setAttribute("r","13");
+      c.setAttribute("fill",owner.color); c.setAttribute("stroke","#0c0907"); c.setAttribute("stroke-width","1.5");
+      const u = document.createElementNS("http://www.w3.org/2000/svg","use");
+      u.setAttribute("href","#ic-"+owner.id);
+      u.setAttribute("x",cx-9); u.setAttribute("y",by-9);
+      u.setAttribute("width","18"); u.setAttribute("height","18");
+      u.setAttribute("fill","#0c0907");
+      badge.appendChild(c); badge.appendChild(u);
+      g.appendChild(badge);
     }
 
     g.addEventListener("click",()=>select(h.key));
@@ -614,9 +749,17 @@ function select(key){
   selectedKey = key;
   const h = hexes.find(x=>x.key===key);
   const meta = TYPE_META[h.type];
-  document.getElementById("slate-name").textContent = h.name;
+  document.getElementById("slate-name").textContent = (h.type==="capital" && h.owner!=="none") ? factionOf(h.owner).name : h.name;
   document.getElementById("slate-type").textContent = meta.label + " // grid "+h.q+"-"+h.r;
   document.getElementById("slate-desc").textContent = h.desc;
+
+  const boonBox = document.getElementById("slate-boon");
+  const boon = boonOf(h);
+  if(boon){
+    boonBox.hidden=false;
+    document.getElementById("boon-name").textContent = boon.name;
+    document.getElementById("boon-text").textContent = boon.text;
+  } else { boonBox.hidden=true; }
 
   const ownerBox = document.getElementById("slate-owner");
   const assign = document.getElementById("assign-block");
@@ -646,8 +789,11 @@ function select(key){
 }
 
 function persist(){
-  const state={};
-  for(const h of hexes){ state[h.key]=h.owner; }
+  const state={v:STATE_VERSION,hexes:{},factions:{}};
+  for(const h of hexes){ state.hexes[h.key]=h.owner; }
+  for(const f of FACTIONS){
+    state.factions[f.id]={name:f.name,faction:f.faction,player:f.player,wins:f.wins,rp:f.rp};
+  }
   store.set(state);
 }
 
@@ -657,31 +803,80 @@ function renderRoster(){
   for(const h of hexes){ holdings[h.owner]=(holdings[h.owner]||0)+(h.type==="relic"?3:1); }
   const el=document.getElementById("roster");
   el.innerHTML="";
-  FACTIONS.forEach(f=>{
+  TEAMS.forEach(t=>{
+    const members = FACTIONS.filter(f=>f.team===t.id);
+    if(!members.length) return;
+    const pactHexes = members.reduce((n,f)=>n+(holdings[f.id]||0),0);
+    const hd=document.createElement("div");
+    hd.className="pact-head";
+    hd.innerHTML='<h3></h3><span class="pact-score"></span><p></p>';
+    hd.querySelector("h3").textContent=t.name;
+    hd.querySelector(".pact-score").textContent=pactHexes+" hexes held \u2022 "+(pactHexes/members.length).toFixed(1)+" per claimant";
+    hd.querySelector("p").textContent=t.tagline;
+    el.appendChild(hd);
+    members.forEach(f=>renderWarrant(el,f,holdings));
+  });
+}
+
+function renderWarrant(el,f,holdings){
     const d=document.createElement("div");
     d.className="warrant";
     d.style.setProperty("--fc",f.color);
     d.innerHTML =
-      '<div class="seal">'+f.seal+'</div>'+
-      '<h3>'+f.name+'</h3>'+
-      '<div class="faction">'+f.faction+'</div>'+
-      '<div class="player">Warlord: '+f.player+'</div>'+
+      '<div class="seal"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#ic-'+f.id+'"></use></svg></div>'+
+      '<h3></h3>'+
+      '<div class="faction"></div>'+
+      '<div class="player"></div>'+
       '<div class="tallies">'+
         '<div><div class="num">'+(holdings[f.id]||0)+'</div><div class="lbl">Hexes</div></div>'+
         '<div><div class="num">'+f.wins+'</div><div class="lbl">Victories</div></div>'+
         '<div><div class="num">'+f.rp+'</div><div class="lbl">RP</div></div>'+
-      '</div>';
+      '</div>'+
+      '<button class="edit-btn" type="button">Amend Record</button>';
+    d.querySelector("h3").textContent = f.name;
+    d.querySelector(".faction").textContent = (f.faction===f.name) ? "" : f.faction;
+    d.querySelector(".player").textContent = "Warlord: "+f.player;
+    d.querySelector(".edit-btn").addEventListener("click",()=>editWarrant(d,f));
     el.appendChild(d);
+}
+
+function editWarrant(card,f){
+  card.innerHTML = '<div class="seal"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#ic-'+f.id+'"></use></svg></div>'+
+    '<form>'+
+      '<div><label>Army Name</label><input name="name"></div>'+
+      '<div><label>Faction</label><input name="faction"></div>'+
+      '<div><label>Warlord (player)</label><input name="player"></div>'+
+      '<div class="row2">'+
+        '<div><label>Victories</label><input name="wins" type="number" min="0"></div>'+
+        '<div><label>Requisition</label><input name="rp" type="number" min="0"></div>'+
+      '</div>'+
+      '<div class="form-actions"><button type="submit">Seal Record</button><button type="button" class="cancel">Cancel</button></div>'+
+    '</form>';
+  const form=card.querySelector("form");
+  form.name.value=f.name; form.faction.value=f.faction; form.player.value=f.player;
+  form.wins.value=f.wins; form.rp.value=f.rp;
+  form.name.focus();
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    f.name=form.name.value.trim()||f.name;
+    f.faction=form.faction.value.trim()||f.faction;
+    f.player=form.player.value.trim()||"\u2014";
+    f.wins=Math.max(0,parseInt(form.wins.value,10)||0);
+    f.rp=Math.max(0,parseInt(form.rp.value,10)||0);
+    persist(); render(); renderRoster(); renderLegend();
+    if(selectedKey) select(selectedKey);   // refresh transfer buttons / owner label
   });
+  card.querySelector(".cancel").addEventListener("click",()=>renderRoster());
 }
 
 /* ---------- legend ---------- */
-(function(){
+function renderLegend(){
   const lg=document.getElementById("legend");
   const items=[["\u265B","Capital"],["\u2720","Shrine World"],["\u25C9","Minor World"],["\u2699","Void Station"],["\u2058","Asteroid Drift"],["\u2607","Warp Storm"]];
   lg.innerHTML = items.map(i=>'<span class="key"><span style="color:#8a7a56">'+i[0]+'</span>'+i[1]+'</span>').join("")
-    + FACTIONS.map(f=>'<span class="key"><span class="swatch" style="background:'+f.color+'"></span>'+f.faction+'</span>').join("");
-})();
+    + FACTIONS.map(f=>'<span class="key"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:'+f.color+'"><use href="#ic-'+f.id+'"></use></svg>'+f.name+'</span>').join("");
+}
+renderLegend();
 
 /* ---------- battle log ---------- */
 (function(){
@@ -694,15 +889,39 @@ function renderRoster(){
 
 /* ---------- tools ---------- */
 document.getElementById("btn-export").addEventListener("click",async()=>{
-  const state={}; for(const h of hexes){ if(h.owner!=="none"||h.type==="capital") state[h.key]=h.owner; }
+  const state={v:STATE_VERSION,hexes:{},factions:{}};
+  for(const h of hexes){ if(h.owner!=="none"||h.type==="capital") state.hexes[h.key]=h.owner; }
+  for(const f of FACTIONS){
+    state.factions[f.id]={name:f.name,faction:f.faction,player:f.player,wins:f.wins,rp:f.rp};
+  }
   const json = "const SAVED_STATE = "+JSON.stringify(state,null,0)+";";
   const note = document.getElementById("tools-note");
   try{ await navigator.clipboard.writeText(json); note.textContent="Copied. Paste over the SAVED_STATE line in index.html and push to GitHub."; }
   catch(e){ window.prompt("Copy this line and paste it over SAVED_STATE in index.html:", json); }
 });
-document.getElementById("btn-reset").addEventListener("click",()=>{
-  if(!confirm("Reset all hex control to the default (capitals only)?")) return;
-  store.clear(); location.reload();
+let resetArmed=null;
+document.getElementById("btn-reset").addEventListener("click",(e)=>{
+  const btn=e.currentTarget, note=document.getElementById("tools-note");
+  if(!resetArmed){
+    btn.textContent="Confirm: Purge Records?";
+    note.textContent="This resets hex control AND army records to the defaults written in this file. Click again to confirm.";
+    resetArmed=setTimeout(()=>{ resetArmed=null; btn.textContent="Reset Campaign to Default"; },6000);
+    return;
+  }
+  clearTimeout(resetArmed); resetArmed=null;
+  store.clear();
+  for(const h of hexes){ h.owner = PRISTINE.hexes[h.key]; }
+  for(const f of FACTIONS){ Object.assign(f, PRISTINE.factions[f.id]); }
+  selectedKey=null;
+  document.getElementById("slate-name").textContent="No signal";
+  document.getElementById("slate-type").textContent="Awaiting auspex return";
+  document.getElementById("slate-desc").textContent="Select a hex on the theatre map to interrogate the subsector cogitator.";
+  document.getElementById("slate-boon").hidden=true;
+  document.getElementById("slate-owner").hidden=true;
+  document.getElementById("assign-block").hidden=true;
+  render(); renderRoster(); renderLegend();
+  btn.textContent="Reset Campaign to Default";
+  note.textContent="Campaign restored to the defaults in this file.";
 });
 
 render();
